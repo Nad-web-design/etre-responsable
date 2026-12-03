@@ -1,0 +1,20 @@
+---
+// Formulaire d'inscription relié à Brevo.
+// Les abonnés arrivent dans Brevo > Contacts. Réglage de l'adresse : src/config.ts
+import { LIEN_FORMULAIRE_BREVO } from '../config';
+const actif = LIEN_FORMULAIRE_BREVO.startsWith('https://');
+---
+<div class="newsletter">
+  <div>
+    <h2>Une lettre, de temps en temps.</h2>
+    <p>Les nouveaux articles dans ta boîte mail. Pas de spam, pas de morale.</p>
+  </div>
+  <form method="POST" action={actif ? LIEN_FORMULAIRE_BREVO : undefined} target="_self">
+    <label for="email-newsletter" class="visually-hidden">Adresse e-mail</label>
+    <input id="email-newsletter" type="email" name="EMAIL" placeholder="ton@email.fr" autocomplete="email" required disabled={!actif} />
+    <input type="text" name="email_address_check" value="" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <input type="hidden" name="locale" value="fr" />
+    <button type="submit" class="bouton" disabled={!actif}>S’abonner</button>
+    {!actif && <p style="flex-basis: 100%; font-size: 14px; margin: 4px 0 0">Inscriptions bientôt ouvertes.</p>}
+  </form>
+</div>

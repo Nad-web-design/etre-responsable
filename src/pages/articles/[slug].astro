@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { articlesPublies, formaterDate, tempsDeLecture, infosCategorie } from '../../utils';
+
+export async function getStaticPaths() {
+  const articles = await articlesPublies();
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { titre, description, date, categorie, image, imageAlt } = article.data;
+const cat = infosCategorie(categorie);
+const { Content } = await render(article);
+---
+<Base titre={titre} description={description} page="articles">
+  <article class="article">
+    <a href="/articles/" class="retour">← Tous les articles</a>
+    <div class="meta">
+      <a href={`/categories/${cat.slug}/`} class={`pastille t-${cat.teinte}`}>{categorie}</a>
+      <span>{formaterDate(date)} · {tempsDeLecture(article.body)} min de lecture</span>
+    </div>
+    <h1>{titre}</h1>
+    {image && (
+      <div class="visuel">
+        <img src={image} alt={imageAlt ?? ''} />
+      </div>
+    )}
+    <div class="prose">
+      <Content />
+    </div>
+    <div class="encart">
+      <p>Cet article t’a parlé ? Reçois les prochains par e-mail.</p>
+      <a href="/#newsletter" class="bouton">S’abonner à la lettre</a>
+    </div>
+  </article>
+</Base>

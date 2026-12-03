@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import CarteArticle from '../../components/CarteArticle.astro';
+import { CATEGORIES } from '../../config';
+import { articlesPublies } from '../../utils';
+
+export async function getStaticPaths() {
+  return CATEGORIES.map((cat) => ({ params: { categorie: cat.slug }, props: { cat } }));
+}
+
+const { cat } = Astro.props;
+const articles = (await articlesPublies()).filter((a) => a.data.categorie === cat.nom);
+---
+<Base titre={cat.nom} description={cat.description} page="articles">
+  <section class="conteneur section">
+    <p class="surtitre">Catégorie</p>
+    <h1 style="margin: 0 0 12px; font-size: clamp(36px, 5vw, 56px)">{cat.nom}</h1>
+    <p class="intro-section">{cat.description}</p>
+    <nav class="filtres" aria-label="Filtrer par catégorie">
+      <a href="/articles/">Tous</a>
+      {CATEGORIES.map((c) => (
+        <a href={`/categories/${c.slug}/`} aria-current={c.slug === cat.slug ? 'page' : undefined}>{c.nom}</a>
+      ))}
+    </nav>
+    {articles.length > 0 ? (
+      <div class="grille-articles">
+        {articles.map((article) => <CarteArticle article={article} />)}
+      </div>
+    ) : (
+      <p class="intro-section">Pas encore d’article dans cette catégorie. Ça arrive !</p>
+    )}
+  </section>
+</Base>

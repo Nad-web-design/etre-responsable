@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import CarteArticle from '../../components/CarteArticle.astro';
+import { CATEGORIES } from '../../config';
+import { articlesPublies } from '../../utils';
+
+const articles = await articlesPublies();
+---
+<Base titre="Tous les articles" page="articles">
+  <section class="conteneur section">
+    <p class="surtitre">Le blog</p>
+    <h1 style="margin: 0 0 32px; font-size: clamp(36px, 5vw, 56px)">Tous les articles</h1>
+    <nav class="filtres" aria-label="Filtrer par catégorie">
+      <a href="/articles/" aria-current="page">Tous</a>
+      {CATEGORIES.map((cat) => <a href={`/categories/${cat.slug}/`}>{cat.nom}</a>)}
+    </nav>
+    {articles.length > 0 ? (
+      <div class="grille-articles">
+        {articles.map((article) => <CarteArticle article={article} />)}
+      </div>
+    ) : (
+      <p class="intro-section">Les premiers articles arrivent bientôt.</p>
+    )}
+  </section>
+</Base>

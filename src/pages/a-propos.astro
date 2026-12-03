@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { LIEN_PORTFOLIO, SLOGAN } from '../config';
+---
+<Base titre="À propos" page="a-propos">
+  <section class="conteneur hero">
+    <div class="hero-texte">
+      <p class="surtitre">À propos</p>
+      <h1 style="font-size: clamp(38px, 5vw, 60px)">Pourquoi j’ai créé ce blog ?</h1>
+      <p class="chapo">
+        J’ai créé Être Responsable parce que je suis convaincue d’une chose simple :
+        la responsabilité n’est pas qu’un mot à la mode, ni un rapport PDF de 80 pages qu’on range dans un dossier partagé.
+        <strong style="color: var(--foret)">La responsabilité, c’est une manière d’être.</strong>
+      </p>
+    </div>
+    <!-- Pour mettre ta photo à la place du logo : dépose-la dans public/images/
+         puis remplace logo-embleme.png par le nom de ta photo ci-dessous, et retire width="256" height="256". -->
+    <div class="hero-visuel">
+      <div class="cercle">
+        <img src="/images/logo-embleme.png" alt="" width="256" height="256" />
+      </div>
+    </div>
+  </section>
+
+  <section class="fond-blanc section">
+    <div class="conteneur">
+      <h2 class="titre" style="margin-bottom: 32px">Ce blog est né de cette envie</h2>
+      <div class="grille-categories">
+        <div class="categorie t-sauge" style="min-height: 0">
+          <h3>Humaine</h3>
+          <p>Rendre la responsabilité plus humaine, plus accessible, plus vivante.</p>
+        </div>
+        <div class="categorie t-lin" style="min-height: 0">
+          <h3>Juste</h3>
+          <p>Montrer que chacun peut, à sa façon, laisser une empreinte plus juste.</p>
+        </div>
+        <div class="categorie t-mousse" style="min-height: 0">
+          <h3>Simple</h3>
+          <p>Parler de développement durable et de RSE sans jargon, sans culpabilisation, sans posture.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="conteneur section deux-colonnes">
+    <div>
+      <h2 class="titre" style="margin-bottom: 16px">À qui je parle ?</h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.65; color: var(--encre-douce)">À des êtres humains, avec leurs contradictions, leurs émotions, leurs paradoxes. Comme toi. Comme moi.</p>
+    </div>
+    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+      <li style="padding: 20px 24px; background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon); font-size: 17px">Tu as l’intuition qu’on ne peut plus faire « comme avant », mais tu te sens parfois perdu dans les concepts et les acronymes.</li>
+      <li style="padding: 20px 24px; background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon); font-size: 17px">Tu entends parler de RSE, de « transition », de « durable », mais ça te semble flou, lointain… ou réservé aux experts.</li>
+      <li style="padding: 20px 24px; background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon); font-size: 17px">Tu te demandes : « Moi, à mon échelle, qu’est-ce que je peux faire vraiment ? »</li>
+      <li style="padding: 20px 24px; background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon); font-size: 17px">Tu cherches du sens, mais tu n’as pas envie qu’on te fasse la morale.</li>
+    </ul>
+  </section>
+
+  <section class="fond-sombre section">
+    <div class="conteneur" style="max-width: 860px; text-align: center">
+      <p style="margin: 0 0 24px; font-family: var(--titres); font-size: clamp(26px, 3.2vw, 36px); line-height: 1.35; font-weight: 400; color: var(--fond)">
+        Comment, en tant qu’êtres humains, pouvons-nous être plus responsables les uns envers les autres, et envers le vivant ?
+      </p>
+      <p style="margin: 0">
+        Être Responsable, ce n’est pas être parfait. C’est accepter que chaque geste compte, chaque choix a un poids,
+        et que nous avons tous, à notre échelle, un rôle à jouer.
+      </p>
+    </div>
+  </section>
+
+  <section class="conteneur section">
+    <div class="newsletter" style="justify-content: space-between">
+      <div>
+        <p class="surtitre" style="margin-bottom: 10px">{SLOGAN}</p>
+        <h2>Bienvenue.</h2>
+        <p>Si tu as envie de réfléchir, de ressentir, de comprendre et peut-être d’agir un peu différemment… tu es au bon endroit.</p>
+      </div>
+      <div class="boutons" style="flex: 0 1 auto">
+        <a href={LIEN_PORTFOLIO} class="bouton">Voir mon portfolio</a>
+        <a href="/articles/" class="bouton contour">Lire les articles</a>
+      </div>
+    </div>
+  </section>
+</Base>

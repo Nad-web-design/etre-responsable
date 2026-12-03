@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { NOM_DU_SITE, SLOGAN, DESCRIPTION_DU_SITE, LIEN_PORTFOLIO } from '../config';
+
+interface Props {
+  titre?: string;
+  description?: string;
+  page?: 'accueil' | 'articles' | 'a-propos';
+}
+
+const { titre, description = DESCRIPTION_DU_SITE, page } = Astro.props;
+const titreComplet = titre ? `${titre} — ${NOM_DU_SITE}` : `${NOM_DU_SITE} — ${SLOGAN}`;
+const annee = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/images/logo-complet.png', Astro.site ?? Astro.url).href} />
+    <meta name="theme-color" content="#2C4532" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="entete-fond">
+      <header class="conteneur entete">
+        <a href="/" class="logo" aria-label={`${NOM_DU_SITE}, accueil`}>
+          <img src="/images/logo-embleme.png" alt="" width="46" height="46" />
+          <span>{NOM_DU_SITE}</span>
+        </a>
+        <nav class="nav" aria-label="Navigation principale">
+          <a href="/" aria-current={page === 'accueil' ? 'page' : undefined}>Accueil</a>
+          <a href="/articles/" aria-current={page === 'articles' ? 'page' : undefined}>Articles</a>
+          <a href="/a-propos/" aria-current={page === 'a-propos' ? 'page' : undefined}>À propos</a>
+          <a href={LIEN_PORTFOLIO} class="bouton">Portfolio</a>
+        </nav>
+      </header>
+    </div>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="pied">
+      <div class="conteneur">
+        <div class="haut">
+          <div class="marque">
+            <img src="/images/logo-embleme.png" alt="" width="64" height="64" />
+            <div>
+              <strong>{NOM_DU_SITE}</strong>
+              <span>{SLOGAN}. {DESCRIPTION_DU_SITE}</span>
+            </div>
+          </div>
+          <nav aria-label="Liens du pied de page">
+            <a href="/">Accueil</a>
+            <a href="/articles/">Articles</a>
+            <a href="/a-propos/">À propos</a>
+            <a href={LIEN_PORTFOLIO}>Portfolio</a>
+          </nav>
+        </div>
+        <p class="bas">© {annee} {NOM_DU_SITE}</p>
+      </div>
+    </footer>
+  </body>
+</html>

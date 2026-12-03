@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import CarteArticle from '../components/CarteArticle.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { CATEGORIES, SLOGAN } from '../config';
+import { articlesPublies } from '../utils';
+
+const articles = await articlesPublies();
+const aLaUne = articles[0];
+const recents = articles.slice(1, 4);
+---
+<Base page="accueil">
+  <section class="conteneur hero">
+    <div class="hero-texte">
+      <p class="surtitre">{SLOGAN}</p>
+      <h1>La responsabilité, c’est une <em>manière d’être</em>.</h1>
+      <p class="chapo">
+        Pas un mot à la mode, ni un rapport PDF de 80 pages rangé dans un dossier partagé.
+        Ici, on parle de développement durable et de RSE comme d’un chemin, pas comme d’un examen à réussir.
+      </p>
+      <div class="boutons">
+        {aLaUne && <a href={`/articles/${aLaUne.id}/`} class="bouton">Lire le dernier article</a>}
+        <a href="/a-propos/" class="bouton contour">Pourquoi ce blog ?</a>
+      </div>
+    </div>
+    <div class="hero-visuel">
+      <div class="cercle">
+        <img src="/images/logo-embleme.png" alt="" width="256" height="256" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bandeau-questions" aria-label="Pour qui est ce blog">
+    <div class="conteneur">
+      <p>Si tu es ici, c’est probablement que tu te poses des questions…</p>
+      <ul>
+        <li>Sur le monde qui t’entoure.</li>
+        <li>Sur ton travail.</li>
+        <li>Sur ce que « être responsable » veut vraiment dire.</li>
+      </ul>
+    </div>
+  </section>
+
+  {aLaUne && (
+    <section class="conteneur section">
+      <div class="titre-section">
+        <h2>À la une</h2>
+        <a href="/articles/" class="lien-fleche">Tous les articles →</a>
+      </div>
+      <CarteArticle article={aLaUne} enGrand />
+      {recents.length > 0 && (
+        <div class="grille-articles" style="margin-top: 24px">
+          {recents.map((article) => <CarteArticle article={article} />)}
+        </div>
+      )}
+    </section>
+  )}
+
+  <section class="fond-blanc section">
+    <div class="conteneur">
+      <h2 class="titre">Explorer par envie</h2>
+      <p class="intro-section">Des ressources pour comprendre, agir, et surtout te sentir moins seul face à tous ces sujets.</p>
+      <div class="grille-categories">
+        {CATEGORIES.map((cat) => (
+          <a href={`/categories/${cat.slug}/`} class={`categorie t-${cat.teinte}`}>
+            <h3>{cat.nom}</h3>
+            <p>{cat.description}</p>
+            <span class="fleche">Explorer →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="fond-sombre section">
+    <div class="conteneur deux-colonnes">
+      <div>
+        <h2>Ce que tu ne trouveras pas ici</h2>
+        <p>Ce blog ne prétend pas tout couvrir, ni tout résoudre. Il veut simplement participer, à sa mesure, à une conversation essentielle.</p>
+      </div>
+      <ul class="liste-non">
+        <li>Du greenwashing ou de la communication creuse pour faire joli.</li>
+        <li>Des contenus qui culpabilisent ou qui jugent.</li>
+        <li>Du jargon technique sans explication.</li>
+        <li>Des promesses du type « changer le monde en 7 jours ».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="conteneur section" id="newsletter">
+    <Newsletter />
+  </section>
+</Base>

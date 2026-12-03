@@ -1,0 +1,3 @@
+Dépose ici les images de tes articles (format .jpg, .png ou .webp).
+Évite les espaces et les accents dans les noms de fichiers : durable-parfait.jpg plutôt que "Durable parfait.jpg".
+Dans un article, une image placée ici s'écrit : /images/durable-parfait.jpg
